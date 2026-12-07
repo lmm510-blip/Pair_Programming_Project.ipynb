@@ -1,0 +1,91 @@
+# Pro sports Franchise Manager
+
+class Player:
+  def __init__(self, name, position, salary):
+    self.name = name
+    self.position = position
+    self.salary = salary
+
+  def __str__(self):
+    return f"Name: {self.name}, Position: {self.position}, Salary: ${self.salary:,.2f}"
+
+players = []
+
+while True:
+  print("\n===== PRO SPORTS FRANCHISE MANAGER =====")
+  print("1. Add Player")
+  print("2. View Players")
+  print("3. View Payroll")
+  print("4. Search Player")
+  print("5. Remove Player")
+  print("6. Sort Players by Salary")
+  print("7. Exit")
+
+  choice = input("Enter your choice: ")
+
+  if choice == "1":
+    name = input("Enter player name: ")
+    position = input("Enter player position: ")
+    try:
+      salary = float(input("Enter player salary: "))
+    except ValueError:
+      print("Invalid salary entered.")
+      continue
+
+    try:
+      player = Player(name, position, salary)
+
+      players.append(player)
+      print("Player added successfully!")
+    except ValueError:
+      print("Error: Salary must be a valid number. Player was not added.")
+
+  elif choice == "2":
+    if len(players) == 0:
+      print("No players found.")
+    else:
+      for player in players:
+        print(player)
+
+  elif choice == "3":
+    total_payroll = 0
+    for player in players:
+      total_payroll += player.salary
+    print(f"\nTotal Payroll: ${total_payroll:,.2f}")
+
+  elif choice == "4":
+    search_name = input("Enter player name to search: ")
+    found = False
+    for player in players:
+      if player.name.lower() == search_name.lower():
+        print("Player found:")
+        print(player)
+        found = True
+        break
+    if not found:
+        print("Player not found.")
+
+  elif choice == "5":
+    remove_name = input("Enter player name to remove: ")
+    found = False
+    for player in players:
+      if player.name.lower() == remove_name.lower():
+        players.remove(player)
+        print("Player removed successfully!")
+        found = True
+        break
+    if not found:
+        print("Player not found.")
+
+  elif choice == "6":
+    sorted_players = sorted(players, key=lambda player: player.salary, reverse=True)
+    print("\nPlayers Sorted by Salary:")
+    for player in sorted_players:
+      print(f'{player.name} - {player.position} - ${player.salary:,.2f}')
+
+  elif choice == "7":
+    print("Exiting...")
+    break
+
+  else:
+    print("Invalid choice. Please try again.")
